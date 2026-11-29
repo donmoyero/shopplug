@@ -20,13 +20,21 @@ const columns = [
     title: "Help",
     links: [{ href: "/support", label: "Support & FAQ" }],
   },
+  {
+    title: "Legal",
+    links: [
+      { href: "/privacy", label: "Privacy Policy" },
+      { href: "/terms", label: "Terms of Service" },
+      { href: "/cookies", label: "Cookie Policy" },
+    ],
+  },
 ];
 
 export default function Footer() {
   return (
     <footer className="bg-ink text-paper">
       <div className="mx-auto max-w-7xl px-6 pb-10 pt-12 lg:px-10 lg:pt-14">
-        <div className="grid grid-cols-2 gap-10 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-10 lg:grid-cols-6">
           <div className="col-span-2">
             <BrandLogo className="h-8 w-auto" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate">
