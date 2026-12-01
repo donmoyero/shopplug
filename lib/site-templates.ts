@@ -1,4 +1,4 @@
-// The 120 website templates (uiuxlabz collection) and the 18 business categories they are grouped into.
+// The 115 website templates (uiuxlabz collection) and the 17 business categories they are grouped into.
 // The categories ARE the business types people pick when they sign up, so a business only ever sees templates for its own type.
 // Each template is a finished multi-page site. Its live demo is served by our own GitHub Pages site (repo donmoyero/shopplug-template); the card image is a JPEG kept in /public/templates.
 
@@ -23,7 +23,6 @@ export const TEMPLATE_CATEGORIES: readonly TemplateCategory[] = [
   { label: "Logistics & Delivery", hint: "Courier, transport and delivery services" },
   { label: "Events & Lifestyle", hint: "Weddings, lifestyle and celebration websites" },
   { label: "Automotive", hint: "Car services, rentals and dealerships" },
-  { label: "Landing Pages", hint: "High-converting single-page landing templates" },
 ];
 
 /** Where the live demos are served from: <base>/<category>/<slug>-main/. Change it if the templates move to another host. */
@@ -147,11 +146,6 @@ export const SITE_TEMPLATES: readonly SiteTemplate[] = [
   T("Events & Lifestyle", "nature", "nature-html-template", "Wildrealm Trust", "Conservation Charity", 8),
   T("Automotive", "car-wash", "car-wash-html-template", "AquaShine", "Premium Car Wash & Detailing", 6),
   T("Automotive", "car-rental", "car-rental-html-template", "Cental", "Premium Car Rental", 4),
-  T("Landing Pages", "footer-showcase", "footer-showcase-html-template", "FooterLab", "Footer Design Patterns", 2),
-  T("Landing Pages", "pet-care", "pet-care-html-template", "PetLover", "Pet Grooming, Boarding & Veterinary Care", 8),
-  T("Landing Pages", "solar-energy", "solar-energy-html-template", "SOLARIS", "Solar Energy Solutions", 4),
-  T("Landing Pages", "solar-technology", "solar-technology-html-template", "SOLARTEC", "Innovating Solar, Empowering Futures", 4),
-  T("Landing Pages", "app-landing-page", "app-landing-page-html-template", "VitalApp", "Fitness & Diet App for a Healthier You", 2),
 ];
 
 /** The three templates shown on the home page: one for service businesses, one for trades and construction, one for online shops. */
@@ -163,7 +157,7 @@ export const templateDemoUrl = (t: Pick<SiteTemplate, "slug" | "category">) => `
 export const templatesIn = (category: string) => SITE_TEMPLATES.filter((t) => t.category === category);
 export const isTemplateCategory = (v: unknown): v is string => typeof v === "string" && TEMPLATE_CATEGORIES.some((c) => c.label === v);
 
-/** The eight business types sign-up offered before the 18 categories. Old links and saved answers still resolve to the right category. */
+/** The eight business types sign-up offered before the category list. Old links and saved answers still resolve to the right category. */
 const LEGACY = new Map<string, string>(Object.entries({
   "hair & beauty": "Beauty & Wellness", "barber shop": "Beauty & Wellness", "photography & media": "Portfolio & Personal",
   "fitness & wellness": "Fitness & Sports", "restaurant & café": "Food & Restaurant", "retail & products": "E-Commerce & Retail",

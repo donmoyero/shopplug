@@ -6,7 +6,7 @@ import { cleanAnswers, stepUrl, type OnboardingAnswers } from "@/lib/onboarding"
 import { TEMPLATE_CATEGORIES } from "@/lib/site-templates";
 import StepFrame, { OptionList, Photo, Split } from "./StepFrame";
 
-/** Step 1. One of the 18 business types, each matching a set of website templates. There is no free-text answer: every business gets templates made for it. */
+/** Step 1. One of the 17 business types, each matching a set of website templates. There is no free-text answer: every business gets templates made for it. */
 export default function TypeStep({ answers }: { answers: OnboardingAnswers }) {
   const router = useRouter();
   const [type, setType] = useState(answers.type);
