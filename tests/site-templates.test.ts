@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { FEATURED_TEMPLATE_IDS, featuredTemplates, SITE_TEMPLATES, TEMPLATE_CATEGORIES, categoryFor, isTemplateCategory, templateDemoUrl, templatesIn } from "../lib/site-templates";
 
-test("120 templates in 18 categories, none empty, ids and slugs unique", () => {
-  assert.equal(SITE_TEMPLATES.length, 120);
-  assert.equal(TEMPLATE_CATEGORIES.length, 18);
-  assert.equal(new Set(SITE_TEMPLATES.map((t) => t.id)).size, 120);
-  assert.equal(new Set(SITE_TEMPLATES.map((t) => t.slug)).size, 120);
+test("115 templates in 17 categories, none empty, ids and slugs unique", () => {
+  assert.equal(SITE_TEMPLATES.length, 115);
+  assert.equal(TEMPLATE_CATEGORIES.length, 17);
+  assert.equal(new Set(SITE_TEMPLATES.map((t) => t.id)).size, 115);
+  assert.equal(new Set(SITE_TEMPLATES.map((t) => t.slug)).size, 115);
   for (const c of TEMPLATE_CATEGORIES) assert.ok(templatesIn(c.label).length > 0, c.label);
   assert.equal(templatesIn("Home Services & Trades").length, 15);
   for (const t of SITE_TEMPLATES) assert.ok(isTemplateCategory(t.category), t.id);
@@ -33,4 +33,11 @@ test("the home page shows three real templates from three different business typ
   assert.deepEqual(f.map((t) => t.id), [...FEATURED_TEMPLATE_IDS]);
   assert.equal(new Set(f.map((t) => t.category)).size, 3);
   for (const t of f) assert.ok(SITE_TEMPLATES.includes(t));
+});
+
+test("Landing Pages is not a category or a business type any more, and no template sits under it", () => {
+  assert.ok(!TEMPLATE_CATEGORIES.some((c) => c.label === "Landing Pages"));
+  assert.ok(!SITE_TEMPLATES.some((t) => t.category === "Landing Pages"));
+  assert.equal(isTemplateCategory("Landing Pages"), false);
+  assert.equal(categoryFor("Landing Pages"), "");
 });

@@ -6,7 +6,7 @@ import { PLATFORM_URL, safeDestination } from "../lib/platform";
 test("cleanAnswers trims, caps lengths and drops unknown goals", () => {
   const a = cleanAnswers({ name: "  Glow   Studio ", type: "x".repeat(200), goals: ["hack", "__proto__"] });
   assert.equal(a.name, "Glow Studio");
-  assert.equal(a.type, ""); // only the 18 template categories are accepted as a business type
+  assert.equal(a.type, ""); // only the 17 template categories are accepted as a business type
   assert.deepEqual(a.goals, []);
   assert.equal(cleanAnswers({ name: "a".repeat(200) }).name.length, 80);
 });
@@ -71,9 +71,9 @@ test("previewCopy follows the goals ticked and never needs a name", async () => 
   assert.ok(previewCopy({ goals: GOALS.map((g) => g.id) }).links.length <= 4);
 });
 
-test("business type: only the 18 template categories, and the old eight types still work", async () => {
+test("business type: only the 17 template categories, and the old eight types still work", async () => {
   const { BUSINESS_TYPES } = await import("../lib/onboarding");
-  assert.equal(BUSINESS_TYPES.length, 18);
+  assert.equal(BUSINESS_TYPES.length, 17);
   assert.equal(cleanAnswers({ type: "  food & restaurant " }).type, "Food & Restaurant");
   assert.equal(cleanAnswers({ type: "Florist" }).type, "");
   assert.equal(cleanAnswers({ type: "__proto__" }).type, "");
